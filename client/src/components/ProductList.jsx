@@ -1,14 +1,14 @@
 import ProductCard from "./ProductCard";
 import "../css/productos.css";
 
-const ProductList = ({ productos, onAgregarCarrito }) => {
+const ProductList = ({ productos }) => {
   if (!productos || productos.length < 1)
     return <p className="catalog-error-msg">No hay productos para mostrar.</p>;
 
   return (
     <section className="catalog">
       {productos.map((p) => (
-        <ProductCard key={p._id} producto={p} onAgregarCarrito={onAgregarCarrito} />
+        <ProductCard key={p._id} producto={p} />
       ))}
     </section>
   );
