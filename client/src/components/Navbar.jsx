@@ -29,7 +29,11 @@ function Navbar() {
           </li>
         </ul>
 
-        <div className="navbar-carrito" aria-live="polite">
+        <Link
+          className="navbar-carrito"
+          to="/carrito"
+          aria-label={`Ver carrito, ${totalItems} productos`}
+        >
           <svg
             className="navbar-carrito-icono"
             viewBox="0 0 24 24"
@@ -43,9 +47,10 @@ function Navbar() {
             <path d="M6 7h12l1 13H5L6 7z" />
             <path d="M9 7V5a3 3 0 0 1 6 0v2" />
           </svg>
-          <span className="navbar-carrito-contador">{totalItems}</span>
-          <span className="navbar-texto-oculto">productos en el carrito</span>
-        </div>
+          <span className="navbar-carrito-contador" aria-live="polite">
+            {totalItems}
+          </span>
+        </Link>
       </nav>
     </header>
   );

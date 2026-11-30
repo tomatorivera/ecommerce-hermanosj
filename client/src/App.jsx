@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { CartProvider } from "./context/CartProvider.jsx";
+import CartPage from "./pages/CartPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import CreateProductPage from "./pages/CreateProductPage.jsx";
 import DeleteProductPage from "./pages/DeleteProductPage.jsx";
@@ -24,6 +25,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/productos" element={<ProductsPage />} />
           <Route path="/productos/:id" element={<ProductDetailPage />} />
+          <Route path="/carrito" element={<CartPage />} />
           <Route path="/contacto" element={<ContactPage />} />
           <Route path="/admin/crear-producto" element={<CreateProductPage />} />
           <Route path="/admin/editar-producto/:id" element={<EditProductPage />} />

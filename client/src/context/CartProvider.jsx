@@ -21,9 +21,29 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  // Aquí podrías añadir más funciones como removeItem, clearCart, etc.
+  const removeItemFromCart = (productoId) => {
+    setCartItems((prevItems) => prevItems.filter((item) => item._id !== productoId));
+  };
+
+  const updateQuantity = (productoId, cantidad) => {
+    // Con cantidad 0 o menos, el producto sale del carrito
+    if (cantidad < 1) {
+      removeItemFromCart(productoId);
+      return;
+    }
+
+    setCartItems((prevItems) =>
+      prevItems.map((item) => (item._id === productoId ? { ...item, quantity: cantidad } : item)),
+    );
+  };
+
+  const clearCart = () => setCartItems([]);
 
   return (
-    <CartContext.Provider value={{ cartItems, addItemToCart }}>{children}</CartContext.Provider>
+    <CartContext.Provider
+      value={{ cartItems, addItemToCart, removeItemFromCart, updateQuantity, clearCart }}
+    >
+      {children}
+    </CartContext.Provider>
   );
 };

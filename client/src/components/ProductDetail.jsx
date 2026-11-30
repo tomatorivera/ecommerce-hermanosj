@@ -1,12 +1,7 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
-
-const formateadorPrecio = new Intl.NumberFormat("es-AR", {
-  style: "currency",
-  currency: "ARS",
-  maximumFractionDigits: 0,
-});
+import { formatearPrecio } from "../utils/precio.utils.js";
 
 function ProductDetail({ producto }) {
   const { addItemToCart } = useContext(CartContext);
@@ -21,7 +16,7 @@ function ProductDetail({ producto }) {
         <img src={`../${producto.imagenUrl}`} alt={`Imagen del producto ${producto.nombre}`} />
         <section>
           <h2 className="product-name">{producto.nombre}</h2>
-          <p className="product-price">{formateadorPrecio.format(producto.precio)}</p>
+          <p className="product-price">{formatearPrecio(producto.precio)}</p>
           <p>{producto.descripcion}</p>
           <ul>
             {/* Removido temporalmente porque la BD no está guardando los detalles */}
