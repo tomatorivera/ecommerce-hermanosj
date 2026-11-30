@@ -1,13 +1,86 @@
-import { useContext } from "react";
-import { Link } from "react-router-dom";
+import { useContext, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { BACKEND_BASE_URL } from "../constants.js";
 import { CartContext } from "../context/CartContext";
+import { mensajeDeError } from "../utils/errores.utils.js";
 import { formatearPrecio } from "../utils/precio.utils.js";
 import "../css/carrito.css";
 
 function CartPage() {
-  const { cartItems, updateQuantity, removeItemFromCart } = useContext(CartContext);
+  const { cartItems, updateQuantity, removeItemFromCart, clearCart } = useContext(CartContext);
+  const navigate = useNavigate();
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState(null);
+  const [pedidoCreado, setPedidoCreado] = useState(null);
 
   const total = cartItems.reduce((suma, item) => suma + item.precio * item.quantity, 0);
+
+  const finalizarCompra = async () => {
+    // Sin token no hay sesión iniciada: se manda a /login.
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
+    setError(null);
+    setEnviando(true);
+
+    try {
+      const response = await fetch(`${BACKEND_BASE_URL}/pedidos`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          items: cartItems.map((item) => ({
+            productoId: item._id,
+            cantidad: item.quantity,
+          })),
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      // Token vencido o inválido: se pide iniciar sesión de nuevo.
+      if (response.status === 401) {
+        navigate("/login");
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(data?.error ?? "No se pudo finalizar la compra");
+      }
+
+      clearCart();
+      setPedidoCreado(data ?? {});
+    } catch (err) {
+      setError(mensajeDeError(err));
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  if (pedidoCreado) {
+    return (
+      <div className="app-contenido">
+        <main>
+          <section className="card carrito-vacio" role="status">
+            <h1>Pedido confirmado</h1>
+            <p>Gracias por tu compra. Tu pedido quedó registrado correctamente.</p>
+            {pedidoCreado.total != null && (
+              <p className="carrito-total-monto">{formatearPrecio(pedidoCreado.total)}</p>
+            )}
+            <Link className="btn btn-primary" to="/productos">
+              Seguir comprando
+            </Link>
+          </section>
+        </main>
+      </div>
+    );
+  }
 
   if (cartItems.length === 0) {
     return (
@@ -29,6 +102,12 @@ function CartPage() {
     <div className="app-contenido">
       <main>
         <h1>Tu carrito</h1>
+
+        {error && (
+          <p className="alert alert--error carrito-alerta" role="alert">
+            {error}
+          </p>
+        )}
 
         <ul className="carrito-lista">
           {cartItems.map((item) => (
@@ -94,6 +173,15 @@ function CartPage() {
             <span>Total</span>
             <strong aria-live="polite">{formatearPrecio(total)}</strong>
           </div>
+
+          <button
+            className="btn btn-primary"
+            type="button"
+            onClick={finalizarCompra}
+            disabled={enviando}
+          >
+            {enviando ? "Enviando pedido..." : "Finalizar compra"}
+          </button>
         </section>
       </main>
     </div>
