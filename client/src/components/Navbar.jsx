@@ -1,8 +1,14 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.svg";
+import { CartContext } from "../context/CartContext";
 import "../css/Navbar.css";
 
-const Navbar = ({ cantidadCarrito }) => {
+function Navbar() {
+  const { cartItems } = useContext(CartContext);
+
+  const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <header className="navbar">
       <nav className="navbar-contenido" aria-label="Navegación principal">
@@ -37,12 +43,12 @@ const Navbar = ({ cantidadCarrito }) => {
             <path d="M6 7h12l1 13H5L6 7z" />
             <path d="M9 7V5a3 3 0 0 1 6 0v2" />
           </svg>
-          <span className="navbar-carrito-contador">{cantidadCarrito}</span>
+          <span className="navbar-carrito-contador">{totalItems}</span>
           <span className="navbar-texto-oculto">productos en el carrito</span>
         </div>
       </nav>
     </header>
   );
-};
+}
 
 export default Navbar;

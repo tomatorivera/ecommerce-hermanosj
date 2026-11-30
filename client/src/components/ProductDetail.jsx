@@ -1,4 +1,6 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
 
 const formateadorPrecio = new Intl.NumberFormat("es-AR", {
   style: "currency",
@@ -6,7 +8,9 @@ const formateadorPrecio = new Intl.NumberFormat("es-AR", {
   maximumFractionDigits: 0,
 });
 
-function ProductDetail({ producto, onAgregarCarrito }) {
+function ProductDetail({ producto }) {
+  const { addItemToCart } = useContext(CartContext);
+
   return (
     <>
       <Link className="btn-volver" to="/productos">
@@ -30,7 +34,7 @@ function ProductDetail({ producto, onAgregarCarrito }) {
           <button
             className="btn-agregar-carrito"
             type="button"
-            onClick={() => onAgregarCarrito(producto)}
+            onClick={() => addItemToCart(producto)}
           >
             Agregar al carrito
           </button>
