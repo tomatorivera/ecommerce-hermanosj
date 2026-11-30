@@ -1,13 +1,11 @@
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
+import { formatearPrecio } from "../utils/precio.utils.js";
 
-const ProductCard = ({ producto, onAgregarCarrito }) => {
+const ProductCard = ({ producto }) => {
+  const { addItemToCart } = useContext(CartContext);
   const navigate = useNavigate();
-
-  const formateadorPrecio = new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  });
 
   return (
     <article className="product-card">
@@ -20,15 +18,11 @@ const ProductCard = ({ producto, onAgregarCarrito }) => {
         />
         <section className="product-body">
           <h3 className="product-name">{producto.nombre}</h3>
-          <p className="product-price">{formateadorPrecio.format(producto.precio)}</p>
+          <p className="product-price">{formatearPrecio(producto.precio)}</p>
         </section>
       </section>
 
-      <button
-        className="btn-agregar-carrito"
-        type="button"
-        onClick={() => onAgregarCarrito(producto)}
-      >
+      <button className="btn-agregar-carrito" type="button" onClick={() => addItemToCart(producto)}>
         Agregar al carrito
       </button>
     </article>

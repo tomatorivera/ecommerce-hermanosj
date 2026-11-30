@@ -64,6 +64,13 @@
   position: relative;
   display: flex;
   color: #a0522d;
+  text-decoration: none;
+}
+
+.navbar-carrito:focus-visible {
+  outline: 2px solid #a0522d;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .navbar-carrito-icono {

@@ -6,7 +6,7 @@ import { mensajeDeError } from "../utils/errores.utils.js";
 import { Link } from "react-router-dom";
 import ProductDetail from "../components/ProductDetail.jsx";
 
-const ProductDetailPage = ({ onAgregarCarrito }) => {
+const ProductDetailPage = () => {
   const { id } = useParams();
 
   // Detalle del producto, se pide a la API por id
@@ -40,9 +40,7 @@ const ProductDetailPage = ({ onAgregarCarrito }) => {
           </>
         )}
 
-        {!cargandoDetalle && detalle && (
-          <ProductDetail producto={detalle} onAgregarCarrito={onAgregarCarrito} />
-        )}
+        {!cargandoDetalle && detalle && <ProductDetail producto={detalle} />}
       </main>
     </div>
   );
