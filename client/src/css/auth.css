@@ -82,3 +82,48 @@
     padding: 32px 16px;
   }
 }
+
+/* ---------- Cuenta de prueba (login) ---------- */
+
+.auth-prueba {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: var(--alabastro);
+  border: 1px dashed var(--siena-tostado);
+  border-radius: 6px;
+  color: var(--text-principal);
+}
+
+.auth-prueba p {
+  margin: 0 0 12px;
+}
+
+.auth-prueba dl {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+
+.auth-prueba dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auth-prueba dt {
+  font-weight: 600;
+}
+
+.auth-prueba dt::after {
+  content: ":";
+}
+
+.auth-prueba dd {
+  margin: 0;
+  font-family: monospace;
+}
+
+.auth-prueba .btn {
+  width: 100%;
+  justify-content: center;
+}
