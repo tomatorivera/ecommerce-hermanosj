@@ -2,6 +2,11 @@ const express = require("express");
 const router = express.Router();
 const User = require("../models/User.js");
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const verificarToken = require("../middlewares/auth.middleware");
+
+// Mismo mensaje para email inexistente y contraseña incorrecta: no revela qué emails existen
+const CREDENCIALES_INVALIDAS = "Email o contraseña incorrectos";
 
 // POST /api/auth/registro
 router.post("/registro", async (req, res, next) => {
@@ -68,6 +73,37 @@ router.post("/registro", async (req, res, next) => {
     if (error.name === "ValidationError") error.status = 400;
     return next(error);
   }
+});
+
+// POST /api/auth/login
+router.post("/login", async (req, res, next) => {
+  try {
+    const { email, password } = req.body ?? {};
+
+    // Validar que sean texto, para evitar inyección de operadores de Mongo
+    if (typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
+      return res.status(400).json({ error: "Email y contraseña son obligatorios" });
+    }
+
+    const usuario = await User.findOne({ email: email.trim().toLowerCase() });
+    const passwordOk = usuario ? await bcrypt.compare(password, usuario.password) : false;
+
+    if (!passwordOk) {
+      return res.status(401).json({ error: CREDENCIALES_INVALIDAS });
+    }
+
+    const datos = { id: usuario._id.toString(), nombre: usuario.nombre, email: usuario.email };
+    const token = jwt.sign(datos, process.env.JWT_SECRET, { expiresIn: "1d" });
+
+    res.json({ token, usuario: datos });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/auth/yo: devuelve el usuario del token (sirve para probar el middleware)
+router.get("/yo", verificarToken, (req, res) => {
+  res.json({ usuario: req.usuario });
 });
 
 module.exports = router;
