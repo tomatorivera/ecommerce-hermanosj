@@ -1,0 +1,35 @@
+@port = {{$dotenv PORT}}
+@base_url = localhost:{{port}}/api
+
+### 201 - Registrar un usuario
+
+POST http://{{base_url}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Usuario de prueba",
+  "email": "prueba@ejemplo.com",
+  "password": "123456"
+}
+
+### 409 - Email ya registrado
+
+POST http://{{base_url}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Usuario duplicado",
+  "email": "prueba@ejemplo.com",
+  "password": "123456"
+}
+
+### 400 - Faltan datos
+
+POST http://{{base_url}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "email": "",
+  "password": ""
+}
