@@ -14,8 +14,9 @@ ecommerce-hermanosj/
 │       ├── App.jsx                 # Estado global (p. ej. carrito) y vistas
 │       ├── assets/                 # Imágenes de la interfaz (logo, banner), se importan
 │       ├── components/             # Componentes (Navbar, ProductCard, ProtectedRoute, ...)
+│       ├── hooks/                  # Hooks propios (useGetAutenticado.js)
 │       ├── context/                # Contextos de React (AuthContext.js, AuthProvider.jsx)
-│       ├── pages/                  # Una página por ruta (LoginPage.jsx, RegisterPage.jsx, ...)
+│       ├── pages/                  # Una página por ruta (LoginPage.jsx, ProfilePage.jsx, MyOrdersPage.jsx, ...)
 │       └── css/                    # Estilos, un archivo por componente
 ├── api/                            # Backend: Express 5
 │   ├── server.js                   # Entrada: middlewares y montaje de rutas
@@ -56,6 +57,7 @@ ecommerce-hermanosj/
 - El estado compartido del carrito vive en `App.jsx` y se pasa a los componentes por props.
 - La sesión del usuario vive en un contexto de React en `client/src/context/`: `AuthContext.js` define el contexto y el hook `useAuth()`, y `AuthProvider.jsx` es el componente que lo provee (se separan para cumplir la regla `react-refresh` de ESLint). `AuthProvider` envuelve la app en `main.jsx`.
 - Las páginas que requieren sesión se envuelven con `<ProtectedRoute>`, que redirige a `/login`.
+- Las páginas que piden datos protegidos usan el hook `useGetAutenticado` (`client/src/hooks/`), que envía `Authorization: Bearer <token>` y ante un 401 cierra la sesión y redirige a `/login`.
 - El CSS de login y registro está compartido en `client/src/css/auth.css`.
 
 ### Backend (`api/`)
