@@ -3,7 +3,6 @@ const router = express.Router();
 const User = require("../models/User.js");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const verificarToken = require("../middlewares/auth.middleware");
 
 // Mismo mensaje para email inexistente y contraseña incorrecta: no revela qué emails existen
 const CREDENCIALES_INVALIDAS = "Email o contraseña incorrectos";
@@ -99,11 +98,6 @@ router.post("/login", async (req, res, next) => {
   } catch (error) {
     next(error);
   }
-});
-
-// GET /api/auth/yo: devuelve el usuario del token (sirve para probar el middleware)
-router.get("/yo", verificarToken, (req, res) => {
-  res.json({ usuario: req.usuario });
 });
 
 module.exports = router;

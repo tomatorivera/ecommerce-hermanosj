@@ -5,6 +5,17 @@ const Product = require("../models/Product.js");
 const Order = require("../models/Order.js");
 const auth = require("../middlewares/auth.middleware.js");
 
+// GET /api/pedidos/mios: pedidos del usuario logueado, del más nuevo al más viejo.
+// Va antes de cualquier ruta con parámetro (p. ej. "/:id") para que "mios" no se tome como un id.
+router.get("/mios", auth, async (req, res, next) => {
+  try {
+    const pedidos = await Order.find({ usuario: req.usuario.id }).sort({ createdAt: -1 });
+    return res.json(pedidos);
+  } catch (error) {
+    return next(error);
+  }
+});
+
 // POST /api/pedidos
 router.post("/", auth, async (req, res, next) => {
   try {

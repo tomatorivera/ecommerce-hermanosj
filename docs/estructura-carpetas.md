@@ -14,8 +14,9 @@ ecommerce-hermanosj/
 │       ├── App.jsx                 # Estado global (p. ej. carrito) y vistas
 │       ├── assets/                 # Imágenes de la interfaz (logo, banner), se importan
 │       ├── components/             # Componentes (Navbar, ProductCard, ProtectedRoute, ...)
+│       ├── hooks/                  # Hooks propios (useGetAutenticado.js)
 │       ├── context/                # Contextos de React (AuthContext.js, AuthProvider.jsx)
-│       ├── pages/                  # Una página por ruta (LoginPage.jsx, RegisterPage.jsx, ...)
+│       ├── pages/                  # Una página por ruta (LoginPage.jsx, ProfilePage.jsx, MyOrdersPage.jsx, ...)
 │       └── css/                    # Estilos, un archivo por componente
 ├── api/                            # Backend: Express 5
 │   ├── server.js                   # Entrada: middlewares y montaje de rutas
@@ -56,6 +57,7 @@ ecommerce-hermanosj/
 - El estado compartido del carrito vive en `App.jsx` y se pasa a los componentes por props.
 - La sesión del usuario vive en un contexto de React en `client/src/context/`: `AuthContext.js` define el contexto y el hook `useAuth()`, y `AuthProvider.jsx` es el componente que lo provee (se separan para cumplir la regla `react-refresh` de ESLint). `AuthProvider` envuelve la app en `main.jsx`.
 - Las páginas que requieren sesión se envuelven con `<ProtectedRoute>`, que redirige a `/login`.
+- Las páginas que piden datos protegidos usan el hook `useGetAutenticado` (`client/src/hooks/`), que envía `Authorization: Bearer <token>` y ante un 401 cierra la sesión y redirige a `/login`.
 - El CSS de login y registro está compartido en `client/src/css/auth.css`.
 
 ### Backend (`api/`)
@@ -65,5 +67,5 @@ ecommerce-hermanosj/
 - Los datos van en `api/data/`, como archivos `.js` con arrays de objetos, y las rutas los importan directamente.
 - Los middlewares propios van en `api/src/middlewares/` y se registran en `server.js` antes de las rutas. La excepción son los de manejo de errores (`not-found.middleware.js` y `error.middleware.js`), que se registran después de las rutas.
 - Los modelos de Mongoose van en `api/src/models/`, uno por archivo y en `PascalCase` (ej.: `User.js`).
-- Para proteger un endpoint se agrega `auth.middleware.js` en la ruta (`router.get("/yo", verificarToken, ...)`): exige `Authorization: Bearer <token>` y deja `req.usuario = { id, nombre, email }`.
+- Para proteger un endpoint se agrega `auth.middleware.js` en la ruta (`router.get("/perfil", auth, ...)`): exige `Authorization: Bearer <token>` y deja `req.usuario = { id, nombre, email }`.
 - Las rutas que necesitan cortar con un error lo lanzan (o lo pasan con `next(error)`) y el manejador centralizado responde en JSON: si el error trae `status` menor a 500 se usa ese código y su mensaje; si no, 500 con un mensaje genérico.

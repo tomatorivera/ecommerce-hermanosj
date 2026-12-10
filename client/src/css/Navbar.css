@@ -190,4 +190,12 @@
     order: 3;
     width: 100%;
   }
+
+  /* Con sesión hay más items: la zona de auth baja a su propia línea y se acomoda si no entra */
+  .navbar-auth {
+    order: 4;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px 16px;
+  }
 }

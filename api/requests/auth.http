@@ -77,19 +77,3 @@ Content-Type: application/json
   "email": "",
   "password": ""
 }
-
-### 200 - Endpoint protegido con el token del login anterior
-
-@token = {{login.response.body.token}}
-
-GET http://{{base_url}}/auth/yo
-Authorization: Bearer {{token}}
-
-### 401 - Endpoint protegido sin token
-
-GET http://{{base_url}}/auth/yo
-
-### 401 - Endpoint protegido con token inválido
-
-GET http://{{base_url}}/auth/yo
-Authorization: Bearer token-invalido
