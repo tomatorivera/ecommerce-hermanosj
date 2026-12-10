@@ -5,7 +5,7 @@ import { mensajeDeError } from "../utils/errores.utils.js";
 
 import ProductList from "../components/ProductList.jsx";
 
-const ProductsPage = ({ onAgregarCarrito }) => {
+const ProductsPage = () => {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -38,9 +38,7 @@ const ProductsPage = ({ onAgregarCarrito }) => {
           {cargando && !error && <p>Cargando productos...</p>}
           {!cargando && error && <p>Ocurrió un error cargando los productos, detalle: {error}</p>}
 
-          {!cargando && !error && (
-            <ProductList productos={productos} onAgregarCarrito={onAgregarCarrito} />
-          )}
+          {!cargando && !error && <ProductList productos={productos} />}
         </div>
       </main>
     </div>

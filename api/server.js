@@ -28,11 +28,13 @@ const healthRoutes = require("./src/routes/health.routes");
 const contactoRoutes = require("./src/routes/contact.routes");
 const productosRoutes = require("./src/routes/productos.routes");
 const authRoutes = require("./src/routes/auth.routes");
+const pedidosRoutes = require("./src/routes/pedidos.routes");
 
 app.use("/api/contacto", contactoRoutes);
 app.use("/api/ping", healthRoutes);
 app.use("/api/productos", productosRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/pedidos", pedidosRoutes);
 
 // Manejo de errores: van después de las rutas
 app.use(notFound);

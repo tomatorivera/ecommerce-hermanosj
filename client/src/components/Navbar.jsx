@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.js";
 import logo from "../assets/logo.svg";
+import { useCart } from "../context/CartContext.js";
 import "../css/Navbar.css";
 
-const Navbar = ({ cantidadCarrito }) => {
+function Navbar() {
+  const { cantidadTotal } = useCart();
   const { usuario, estaLogueado, logout } = useAuth();
 
   return (
@@ -42,7 +44,12 @@ const Navbar = ({ cantidadCarrito }) => {
             </>
           )}
         </div>
-        <div className="navbar-carrito" aria-live="polite">
+
+        <Link
+          className="navbar-carrito"
+          to="/carrito"
+          aria-label={`Ver carrito, ${cantidadTotal} productos`}
+        >
           <svg
             className="navbar-carrito-icono"
             viewBox="0 0 24 24"
@@ -56,12 +63,13 @@ const Navbar = ({ cantidadCarrito }) => {
             <path d="M6 7h12l1 13H5L6 7z" />
             <path d="M9 7V5a3 3 0 0 1 6 0v2" />
           </svg>
-          <span className="navbar-carrito-contador">{cantidadCarrito}</span>
-          <span className="navbar-texto-oculto">productos en el carrito</span>
-        </div>
+          <span className="navbar-carrito-contador" aria-live="polite">
+            {cantidadTotal}
+          </span>
+        </Link>
       </nav>
     </header>
   );
-};
+}
 
 export default Navbar;

@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext.js";
+import { formatearPrecio } from "../utils/precio.utils.js";
 
-const formateadorPrecio = new Intl.NumberFormat("es-AR", {
-  style: "currency",
-  currency: "ARS",
-  maximumFractionDigits: 0,
-});
+function ProductDetail({ producto }) {
+  const { agregar } = useCart();
 
-function ProductDetail({ producto, onAgregarCarrito }) {
   return (
     <>
       <Link className="btn-volver" to="/productos">
@@ -17,7 +15,7 @@ function ProductDetail({ producto, onAgregarCarrito }) {
         <img src={`../${producto.imagenUrl}`} alt={`Imagen del producto ${producto.nombre}`} />
         <section>
           <h2 className="product-name">{producto.nombre}</h2>
-          <p className="product-price">{formateadorPrecio.format(producto.precio)}</p>
+          <p className="product-price">{formatearPrecio(producto.precio)}</p>
           <p>{producto.descripcion}</p>
           <ul>
             {/* Removido temporalmente porque la BD no está guardando los detalles */}
@@ -27,11 +25,7 @@ function ProductDetail({ producto, onAgregarCarrito }) {
               </li>
             ))} */}
           </ul>
-          <button
-            className="btn-agregar-carrito"
-            type="button"
-            onClick={() => onAgregarCarrito(producto)}
-          >
+          <button className="btn-agregar-carrito" type="button" onClick={() => agregar(producto)}>
             Agregar al carrito
           </button>
           <Link className="btn-editar-producto" to={`/admin/editar-producto/${producto._id}`}>
