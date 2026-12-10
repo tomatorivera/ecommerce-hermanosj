@@ -1,5 +1,7 @@
 @port = {{$dotenv PORT}}
 @base_url = localhost:{{port}}/api
+# Pegar acá el token que devuelve el login (ver auth.http). POST, PUT y DELETE lo requieren
+@token = PEGAR_TOKEN_AQUI
 
 ### Obtener productos
 
@@ -20,6 +22,7 @@ GET http://{{base_url}}/productos/6af5b2e4fd18fdc3daab12b2
 ### 201 - Producto creado
 
 POST http://{{base_url}}/productos HTTP/1.1
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -30,6 +33,7 @@ Content-Type: application/json
 ### 200 - Producto actualizado
 
 PUT http://{{base_url}}/productos/6af5b2ef8218fdc3d22b12b4 HTTP/1.1
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -40,6 +44,7 @@ Content-Type: application/json
 ### 400 - Producto inválido en PUT
 
 PUT http://{{base_url}}/productos/6af5b2ef8218fdc3d22b12b4 HTTP/1.1
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -50,6 +55,7 @@ Content-Type: application/json
 ### 404 - Producto no encontrado en PUT
 
 PUT http://{{base_url}}/productos/6af5b2e4fd18fdc3daab12b2 HTTP/1.1
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -60,7 +66,23 @@ Content-Type: application/json
 ### 204 - Producto eliminado
 
 DELETE http://{{base_url}}/productos/6afaf90372f92237f614ad89 HTTP/1.1
+Authorization: Bearer {{token}}
 
 ### 404 - Producto no encontrado en DELETE
 
 DELETE http://{{base_url}}/productos/6aaaaaafbdcb30e6ad73c091
+Authorization: Bearer {{token}}
+
+### 401 - Crear producto sin token
+
+POST http://{{base_url}}/productos HTTP/1.1
+Content-Type: application/json
+
+{
+  "nombre": "Prueba",
+  "precio": 1500
+}
+
+### 401 - Eliminar producto sin token
+
+DELETE http://{{base_url}}/productos/6aaaaaafbdcb30e6ad73c091 HTTP/1.1

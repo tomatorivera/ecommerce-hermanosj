@@ -14,7 +14,7 @@ ecommerce-hermanosj/
 │       ├── App.jsx                 # Estado global (p. ej. carrito) y vistas
 │       ├── assets/                 # Imágenes de la interfaz (logo, banner), se importan
 │       ├── components/             # Componentes (Navbar, ProductCard, ProtectedRoute, ...)
-│       ├── hooks/                  # Hooks propios (useGetAutenticado.js)
+│       ├── hooks/                  # Hooks propios (useGetAutenticado.js, useRequestAutenticado.js)
 │       ├── context/                # Contextos de React (AuthContext.js, AuthProvider.jsx)
 │       ├── pages/                  # Una página por ruta (LoginPage.jsx, ProfilePage.jsx, MyOrdersPage.jsx, ...)
 │       └── css/                    # Estilos, un archivo por componente
@@ -58,6 +58,7 @@ ecommerce-hermanosj/
 - La sesión del usuario vive en un contexto de React en `client/src/context/`: `AuthContext.js` define el contexto y el hook `useAuth()`, y `AuthProvider.jsx` es el componente que lo provee (se separan para cumplir la regla `react-refresh` de ESLint). `AuthProvider` envuelve la app en `main.jsx`.
 - Las páginas que requieren sesión se envuelven con `<ProtectedRoute>`, que redirige a `/login`.
 - Las páginas que piden datos protegidos usan el hook `useGetAutenticado` (`client/src/hooks/`), que envía `Authorization: Bearer <token>` y ante un 401 cierra la sesión y redirige a `/login`.
+- Las acciones que escriben datos protegidos (crear, editar y eliminar productos) usan `useRequestAutenticado`, con el mismo manejo del 401. Las rutas `/admin/...` van dentro de `<ProtectedRoute>` y sus botones solo se muestran con sesión (no hay roles: cualquier usuario logueado puede administrar productos).
 - El CSS de login y registro está compartido en `client/src/css/auth.css`.
 
 ### Backend (`api/`)
