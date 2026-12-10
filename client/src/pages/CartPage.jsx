@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { BACKEND_BASE_URL } from "../constants.js";
+import { useAuth } from "../context/AuthContext.js";
 import { useCart } from "../context/CartContext.js";
 import { mensajeDeError } from "../utils/errores.utils.js";
 import { formatearPrecio } from "../utils/precio.utils.js";
@@ -8,17 +9,16 @@ import "../css/carrito.css";
 
 function CartPage() {
   const { items, total, cambiarCantidad, quitar, vaciar } = useCart();
+  const { token, estaLogueado, logout } = useAuth();
   const navigate = useNavigate();
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState(null);
   const [pedidoCreado, setPedidoCreado] = useState(null);
 
   const finalizarCompra = async () => {
-    // Sin token no hay sesión iniciada: se manda a /login.
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      navigate("/login");
+    // Sin sesión se manda a /login, y después del login se vuelve al carrito.
+    if (!estaLogueado) {
+      navigate("/login", { state: { from: { pathname: "/carrito" } } });
       return;
     }
 
@@ -44,7 +44,8 @@ function CartPage() {
 
       // Token vencido o inválido: se pide iniciar sesión de nuevo.
       if (response.status === 401) {
-        navigate("/login");
+        logout();
+        navigate("/login", { state: { from: { pathname: "/carrito" } } });
         return;
       }
 
