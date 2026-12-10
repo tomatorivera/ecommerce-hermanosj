@@ -1,5 +1,6 @@
 @port = {{$dotenv PORT}}
 @base_url = localhost:{{port}}/api
+# Pegar acá el token que devuelve el login (ver auth.http)
 @token = PEGAR_TOKEN_AQUI
 @productoId = 6af5b2ef8218fdc3d22b12b4
 
@@ -50,20 +51,6 @@ Authorization: Bearer {{token}}
     {
       "productoId": "{{productoId}}",
       "cantidad": 0
-    }
-  ]
-}
-
-### 400 - Stock insuficiente
-POST http://{{base_url}}/pedidos HTTP/1.1
-Content-Type: application/json
-Authorization: Bearer {{token}}
-
-{
-  "items": [
-    {
-      "productoId": "{{productoId}}",
-      "cantidad": 999999
     }
   ]
 }

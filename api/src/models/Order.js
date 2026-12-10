@@ -1,4 +1,3 @@
-// models/Order.js
 const mongoose = require("mongoose");
 
 // Cada línea del pedido guarda un snapshot del producto (nombre y precio),

@@ -40,27 +40,6 @@ router.post("/", auth, async (req, res, next) => {
       });
     }
 
-    // Cantidad total pedida por producto, para validar y descontar stock.
-    const cantidades = new Map();
-    for (const { productoId, cantidad } of items) {
-      const id = String(productoId);
-      cantidades.set(id, (cantidades.get(id) ?? 0) + cantidad);
-    }
-
-    const sinStock = [];
-    for (const [id, cantidad] of cantidades) {
-      const producto = porId.get(id);
-      if (producto.stock < cantidad) {
-        sinStock.push(`${producto.nombre} (disponible: ${producto.stock}, pedido: ${cantidad})`);
-      }
-    }
-
-    if (sinStock.length > 0) {
-      return res.status(400).json({
-        error: `Stock insuficiente: ${sinStock.join(", ")}`,
-      });
-    }
-
     // Precio y nombre salen de la base, no del cliente.
     const itemsPedido = items.map(({ productoId, cantidad }) => {
       const producto = porId.get(String(productoId));
@@ -72,46 +51,11 @@ router.post("/", auth, async (req, res, next) => {
       };
     });
 
-    const total = itemsPedido.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
+    // El total lo calcula el modelo a partir de los items (ver Order.js).
+    const pedido = await Order.create({ usuario: req.usuario.id, items: itemsPedido });
 
-    // Se descuenta stock de forma atómica; si algo falla, se restaura lo ya descontado.
-    const descontados = [];
-    try {
-      for (const [id, cantidad] of cantidades) {
-        const actualizado = await Product.findOneAndUpdate(
-          { _id: id, stock: { $gte: cantidad } },
-          { $inc: { stock: -cantidad } },
-        );
-
-        if (!actualizado) {
-          const error = new Error(`No hay stock suficiente de ${porId.get(id).nombre}`);
-          error.status = 400;
-          throw error;
-        }
-
-        descontados.push({ id, cantidad });
-      }
-
-      const pedido = await Order.create({
-        usuario: req.usuario._id,
-        items: itemsPedido,
-        total,
-      });
-
-      return res.status(201).json(pedido);
-    } catch (error) {
-      await Promise.all(
-        descontados.map(({ id, cantidad }) =>
-          Product.updateOne({ _id: id }, { $inc: { stock: cantidad } }),
-        ),
-      );
-
-      console.log(error);
-      if (!error.status) error.status = 500;
-      return next(error);
-    }
+    return res.status(201).json(pedido);
   } catch (error) {
-    console.log(error);
     return next(error);
   }
 });
