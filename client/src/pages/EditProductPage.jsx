@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { BACKEND_BASE_URL } from "../constants.js";
+import { useRequestAutenticado } from "../hooks/useRequestAutenticado.js";
 import { mensajeDeError } from "../utils/errores.utils.js";
 
 import ProductForm from "../components/ProductForm.jsx";
 
 const EditProductPage = () => {
   const { id } = useParams();
+  const enviar = useRequestAutenticado();
 
   // Producto a editar, se pide a la API por id
   const [producto, setProducto] = useState(null);
@@ -31,15 +33,13 @@ const EditProductPage = () => {
   const editarProducto = async (datos) => {
     setProductoEditado(null);
 
-    const response = await fetch(`${BACKEND_BASE_URL}/productos/${encodeURIComponent(id)}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(datos),
-    });
-    const data = await response.json();
-
     // Si falla, el form muestra el mensaje de error
-    if (!response.ok) throw new Error(data.error ?? "Ocurrió un error editando el producto");
+    const data = await enviar(
+      "PUT",
+      `/productos/${encodeURIComponent(id)}`,
+      datos,
+      "Ocurrió un error editando el producto",
+    );
 
     setProductoEditado(data);
   };

@@ -48,9 +48,30 @@ function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/admin/crear-producto" element={<CreateProductPage />} />
-        <Route path="/admin/editar-producto/:id" element={<EditProductPage />} />
-        <Route path="/admin/eliminar-producto/:id" element={<DeleteProductPage />} />
+        <Route
+          path="/admin/crear-producto"
+          element={
+            <ProtectedRoute>
+              <CreateProductPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/editar-producto/:id"
+          element={
+            <ProtectedRoute>
+              <EditProductPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/eliminar-producto/:id"
+          element={
+            <ProtectedRoute>
+              <DeleteProductPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
 
       <Footer />

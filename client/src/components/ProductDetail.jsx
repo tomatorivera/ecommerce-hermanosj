@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.js";
 import { useCart } from "../context/CartContext.js";
 import { formatearPrecio } from "../utils/precio.utils.js";
 
 function ProductDetail({ producto }) {
   const { agregar } = useCart();
+  const { estaLogueado } = useAuth();
 
   return (
     <>
@@ -28,12 +30,19 @@ function ProductDetail({ producto }) {
           <button className="btn-agregar-carrito" type="button" onClick={() => agregar(producto)}>
             Agregar al carrito
           </button>
-          <Link className="btn-editar-producto" to={`/admin/editar-producto/${producto._id}`}>
-            Editar producto
-          </Link>
-          <Link className="btn-eliminar-producto" to={`/admin/eliminar-producto/${producto._id}`}>
-            Eliminar producto
-          </Link>
+          {estaLogueado && (
+            <>
+              <Link className="btn-editar-producto" to={`/admin/editar-producto/${producto._id}`}>
+                Editar producto
+              </Link>
+              <Link
+                className="btn-eliminar-producto"
+                to={`/admin/eliminar-producto/${producto._id}`}
+              >
+                Eliminar producto
+              </Link>
+            </>
+          )}
         </section>
       </article>
     </>

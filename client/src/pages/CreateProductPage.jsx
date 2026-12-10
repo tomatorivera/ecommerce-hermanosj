@@ -1,24 +1,18 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { BACKEND_BASE_URL } from "../constants.js";
+import { useRequestAutenticado } from "../hooks/useRequestAutenticado.js";
 
 import ProductForm from "../components/ProductForm.jsx";
 
 const CreateProductPage = () => {
+  const enviar = useRequestAutenticado();
   const [productoCreado, setProductoCreado] = useState(null);
 
   const crearProducto = async (datos) => {
     setProductoCreado(null);
 
-    const response = await fetch(`${BACKEND_BASE_URL}/productos`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(datos),
-    });
-    const data = await response.json();
-
     // Si falla, el form muestra el mensaje de error
-    if (!response.ok) throw new Error(data.error ?? "Ocurrió un error creando el producto");
+    const data = await enviar("POST", "/productos", datos, "Ocurrió un error creando el producto");
 
     setProductoCreado(data.producto);
   };

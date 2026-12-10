@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const Product = require("../models/Product.js");
+const auth = require("../middlewares/auth.middleware.js");
 
 // GET /api/productos
 router.get("/", async (req, res, next) => {
@@ -30,7 +31,7 @@ router.get("/:id", async (req, res, next) => {
 });
 
 // POST /api/productos
-router.post("/", async (req, res, next) => {
+router.post("/", auth, async (req, res, next) => {
   try {
     const datosNuevoProducto = req.body;
     console.log(`Nuevo producto: ${JSON.stringify(datosNuevoProducto)}`);
@@ -50,7 +51,7 @@ router.post("/", async (req, res, next) => {
 });
 
 // PUT /api/productos/:id
-router.put("/:id", async (req, res, next) => {
+router.put("/:id", auth, async (req, res, next) => {
   const { id } = req.params;
   const cambios = req.body;
 
@@ -75,7 +76,7 @@ router.put("/:id", async (req, res, next) => {
 });
 
 // DELETE /api/productos/:id
-router.delete("/:id", async (req, res, next) => {
+router.delete("/:id", auth, async (req, res, next) => {
   const { id } = req.params;
 
   try {

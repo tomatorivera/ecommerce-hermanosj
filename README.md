@@ -105,9 +105,9 @@ Monorepo con dos paquetes independientes, cada uno con su propio `package.json`:
 | GET    | `/api/ping`            | Chequeo de que la API está levantada                                    |
 | GET    | `/api/productos`       | Listado completo de productos                                           |
 | GET    | `/api/productos/:id`   | Un producto por id, o 404 si no existe                                  |
-| POST   | `/api/productos`       | Crea un producto                                                        |
-| PUT    | `/api/productos/:id`   | Edita un producto                                                       |
-| DELETE | `/api/productos/:id`   | Elimina un producto                                                     |
+| POST   | `/api/productos`       | 🔒 Crea un producto                                                     |
+| PUT    | `/api/productos/:id`   | 🔒 Edita un producto                                                    |
+| DELETE | `/api/productos/:id`   | 🔒 Elimina un producto                                                  |
 | POST   | `/api/contacto`        | Recibe el formulario de contacto (201, o 400 si falta un campo)         |
 | POST   | `/api/auth/registro`   | Crea una cuenta (201, 400 si faltan datos, 409 si el email ya existe)   |
 | POST   | `/api/auth/login`      | Devuelve `{ token, usuario }`, o 401 si las credenciales no son válidas |
@@ -119,20 +119,20 @@ Monorepo con dos paquetes independientes, cada uno con su propio `package.json`:
 
 ### Rutas del frontend
 
-| Ruta                           | Vista                                  |
-| ------------------------------ | -------------------------------------- |
-| `/`                            | Inicio                                 |
-| `/productos`                   | Catálogo                               |
-| `/productos/:id`               | Detalle de un producto                 |
-| `/contacto`                    | Contacto                               |
-| `/registro`                    | Crear cuenta                           |
-| `/login`                       | Iniciar sesión                         |
-| `/carrito`                     | Carrito y finalizar compra             |
-| `/perfil`                      | 🔒 Datos del usuario                   |
-| `/mis-pedidos`                 | 🔒 Historial de pedidos                |
-| `/admin/crear-producto`        | Alta de producto                       |
-| `/admin/editar-producto/:id`   | Edición de producto                    |
-| `/admin/eliminar-producto/:id` | Confirmación para eliminar un producto |
+| Ruta                           | Vista                                     |
+| ------------------------------ | ----------------------------------------- |
+| `/`                            | Inicio                                    |
+| `/productos`                   | Catálogo                                  |
+| `/productos/:id`               | Detalle de un producto                    |
+| `/contacto`                    | Contacto                                  |
+| `/registro`                    | Crear cuenta                              |
+| `/login`                       | Iniciar sesión                            |
+| `/carrito`                     | Carrito y finalizar compra                |
+| `/perfil`                      | 🔒 Datos del usuario                      |
+| `/mis-pedidos`                 | 🔒 Historial de pedidos                   |
+| `/admin/crear-producto`        | 🔒 Alta de producto                       |
+| `/admin/editar-producto/:id`   | 🔒 Edición de producto                    |
+| `/admin/eliminar-producto/:id` | 🔒 Confirmación para eliminar un producto |
 
 🔒 Ruta protegida: sin sesión redirige a `/login`.
 
