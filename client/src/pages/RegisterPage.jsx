@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { BACKEND_BASE_URL } from "../constants.js";
 
-import "../css/registro.css";
+import "../css/auth.css";
 
 const INITIAL_FORM = {
   nombre: "",
@@ -80,8 +80,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="registro-page">
-      <section className="card registro-card">
+    <main className="auth-page">
+      <section className="card auth-card">
         <h1>Crear cuenta</h1>
         <p>Registrate en Hermanos Jota y disfrutá de nuestros productos.</p>
 
@@ -142,7 +142,7 @@ export default function RegisterPage() {
           )}
         </form>
 
-        <p className="registro-login">
+        <p className="auth-link">
           ¿Ya tenés una cuenta? <Link to="/login">Iniciá sesión</Link>
         </p>
       </section>
