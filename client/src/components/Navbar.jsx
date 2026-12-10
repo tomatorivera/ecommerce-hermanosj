@@ -30,6 +30,8 @@ function Navbar() {
         <div className="navbar-auth">
           {estaLogueado ? (
             <>
+              <Link to="/perfil">Mi perfil</Link>
+              <Link to="/mis-pedidos">Mis pedidos</Link>
               <span className="navbar-usuario">{usuario.nombre}</span>
               <button type="button" className="navbar-logout" onClick={logout}>
                 Cerrar sesión
