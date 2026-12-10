@@ -41,8 +41,8 @@ export default function MyOrdersPage() {
                 </header>
 
                 <ul className="pedido-items">
-                  {pedido.items.map((item) => (
-                    <li key={item.producto} className="pedido-item">
+                  {pedido.items.map((item, indice) => (
+                    <li key={`${item.producto}-${indice}`} className="pedido-item">
                       <span className="pedido-item-nombre">
                         {item.nombre}{" "}
                         <span className="pedido-item-cantidad">x {item.cantidad}</span>
