@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BACKEND_BASE_URL } from "../constants.js";
+import { useRequestAutenticado } from "../hooks/useRequestAutenticado.js";
 import { mensajeDeError } from "../utils/errores.utils.js";
 
 import "../css/eliminar-producto.css";
@@ -8,6 +9,7 @@ import "../css/eliminar-producto.css";
 const DeleteProductPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const enviar = useRequestAutenticado();
 
   // Producto a eliminar, se pide a la API por id
   const [producto, setProducto] = useState(null);
@@ -35,14 +37,12 @@ const DeleteProductPage = () => {
     setErrorEliminar(null);
 
     try {
-      const response = await fetch(`${BACKEND_BASE_URL}/productos/${encodeURIComponent(id)}`, {
-        method: "DELETE",
-      });
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error ?? "Ocurrió un error eliminando el producto");
-      }
+      await enviar(
+        "DELETE",
+        `/productos/${encodeURIComponent(id)}`,
+        undefined,
+        "Ocurrió un error eliminando el producto",
+      );
 
       navigate("/productos");
     } catch (err) {

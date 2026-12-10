@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BACKEND_BASE_URL } from "../constants.js";
+import { useAuth } from "../context/AuthContext.js";
 import { mensajeDeError } from "../utils/errores.utils.js";
 
 import ProductList from "../components/ProductList.jsx";
 
 const ProductsPage = () => {
+  const { estaLogueado } = useAuth();
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -30,9 +32,11 @@ const ProductsPage = () => {
         <div>
           <section className="productos-encabezado">
             <h2>Productos</h2>
-            <Link className="btn-crear-producto" to="/admin/crear-producto">
-              + Crear producto
-            </Link>
+            {estaLogueado && (
+              <Link className="btn-crear-producto" to="/admin/crear-producto">
+                + Crear producto
+              </Link>
+            )}
           </section>
 
           {cargando && !error && <p>Cargando productos...</p>}
