@@ -27,7 +27,10 @@ ecommerce-hermanosj/
 │       ├── routes/                 # Endpoints y su lógica (health.routes.js, auth.routes.js, ...)
 │       └── middlewares/            # Middlewares propios (logger.middleware.js, auth.middleware.js, ...)
 ├── docs/
-│   ├── consigna.md
+│   ├── consigna-parte-1.md
+│   ├── consigna-parte-2.md
+│   ├── consigna-parte-3.md
+│   ├── manual-marca.md
 │   └── estructura-carpetas.md
 ├── eslint.config.js                # Única config de ESLint (para client/ y api/)
 ├── .prettierrc                     # Formato compartido
