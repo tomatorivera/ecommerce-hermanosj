@@ -67,3 +67,10 @@ Content-Type: application/json
     }
   ]
 }
+
+### 200 - Mis pedidos (del más nuevo al más viejo)
+GET http://{{base_url}}/pedidos/mios HTTP/1.1
+Authorization: Bearer {{token}}
+
+### 401 - Mis pedidos sin token
+GET http://{{base_url}}/pedidos/mios HTTP/1.1

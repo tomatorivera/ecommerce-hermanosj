@@ -1,0 +1,15 @@
+@port = {{$dotenv PORT}}
+@base_url = localhost:{{port}}/api
+# Pegar acá el token que devuelve el login (ver auth.http)
+@token = PEGAR_TOKEN_AQUI
+
+### 200 - Perfil del usuario logueado
+GET http://{{base_url}}/usuarios/perfil HTTP/1.1
+Authorization: Bearer {{token}}
+
+### 401 - Sin token
+GET http://{{base_url}}/usuarios/perfil HTTP/1.1
+
+### 401 - Token inválido
+GET http://{{base_url}}/usuarios/perfil HTTP/1.1
+Authorization: Bearer token-invalido
