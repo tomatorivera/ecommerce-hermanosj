@@ -65,5 +65,5 @@ ecommerce-hermanosj/
 - Los datos van en `api/data/`, como archivos `.js` con arrays de objetos, y las rutas los importan directamente.
 - Los middlewares propios van en `api/src/middlewares/` y se registran en `server.js` antes de las rutas. La excepción son los de manejo de errores (`not-found.middleware.js` y `error.middleware.js`), que se registran después de las rutas.
 - Los modelos de Mongoose van en `api/src/models/`, uno por archivo y en `PascalCase` (ej.: `User.js`).
-- Para proteger un endpoint se agrega `auth.middleware.js` en la ruta (`router.get("/yo", verificarToken, ...)`): exige `Authorization: Bearer <token>` y deja `req.usuario = { id, nombre, email }`.
+- Para proteger un endpoint se agrega `auth.middleware.js` en la ruta (`router.get("/perfil", auth, ...)`): exige `Authorization: Bearer <token>` y deja `req.usuario = { id, nombre, email }`.
 - Las rutas que necesitan cortar con un error lo lanzan (o lo pasan con `next(error)`) y el manejador centralizado responde en JSON: si el error trae `status` menor a 500 se usa ese código y su mensaje; si no, 500 con un mensaje genérico.
