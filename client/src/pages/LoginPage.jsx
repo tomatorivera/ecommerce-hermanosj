@@ -7,6 +7,9 @@ import "../css/auth.css";
 
 const INITIAL_FORM = { email: "", password: "" };
 
+// Cuenta de prueba para quien evalúa el proyecto (no tiene datos reales)
+const USUARIO_PRUEBA = { email: "prueba@hermanosjota.com", password: "prueba123" };
+
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -22,6 +25,11 @@ export default function LoginPage() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const usarUsuarioPrueba = () => {
+    setForm(USUARIO_PRUEBA);
+    setError(null);
   };
 
   const handleSubmit = async (e) => {
@@ -93,6 +101,25 @@ export default function LoginPage() {
             </p>
           )}
         </form>
+
+        <aside className="auth-prueba" aria-label="Cuenta de prueba">
+          <p>
+            <strong>¿Querés probar la tienda?</strong> Usá la cuenta de prueba:
+          </p>
+          <dl>
+            <div>
+              <dt>Email</dt>
+              <dd>{USUARIO_PRUEBA.email}</dd>
+            </div>
+            <div>
+              <dt>Contraseña</dt>
+              <dd>{USUARIO_PRUEBA.password}</dd>
+            </div>
+          </dl>
+          <button type="button" className="btn btn-outline" onClick={usarUsuarioPrueba}>
+            Completar con la cuenta de prueba
+          </button>
+        </aside>
 
         <p className="auth-link">
           ¿Todavía no tenés cuenta? <Link to="/registro">Creá una</Link>
