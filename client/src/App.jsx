@@ -2,12 +2,15 @@ import { Route, Routes } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import CreateProductPage from "./pages/CreateProductPage.jsx";
 import DeleteProductPage from "./pages/DeleteProductPage.jsx";
 import EditProductPage from "./pages/EditProductPage.jsx";
 import ProductDetailPage from "./pages/ProductDetailPage.jsx";
+import MyOrdersPage from "./pages/MyOrdersPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
 import ProductsPage from "./pages/ProductsPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -29,6 +32,22 @@ function App() {
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/registro" element={<RegisterPage />} />
+        <Route
+          path="/perfil"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/mis-pedidos"
+          element={
+            <ProtectedRoute>
+              <MyOrdersPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/admin/crear-producto" element={<CreateProductPage />} />
         <Route path="/admin/editar-producto/:id" element={<EditProductPage />} />
         <Route path="/admin/eliminar-producto/:id" element={<DeleteProductPage />} />
