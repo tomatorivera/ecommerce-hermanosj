@@ -1,6 +1,6 @@
-/* ---------- Página de registro ---------- */
+/* ---------- Páginas de autenticación (login y registro) ---------- */
 
-.registro-page {
+.auth-page {
   min-height: 70vh;
   display: flex;
   justify-content: center;
@@ -10,35 +10,35 @@
 
 /* ---------- Tarjeta ---------- */
 
-.registro-card {
+.auth-card {
   width: 100%;
   max-width: 480px;
 }
 
-.registro-card h1 {
+.auth-card h1 {
   margin-bottom: 8px;
   color: var(--text-principal);
 }
 
-.registro-card > p {
+.auth-card > p {
   color: var(--text-secundario);
   margin-bottom: 24px;
 }
 
 /* ---------- Formulario ---------- */
 
-.registro-card .form {
+.auth-card .form {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.registro-card .form label {
+.auth-card .form label {
   font-weight: 600;
   color: var(--text-principal);
 }
 
-.registro-card .form input {
+.auth-card .form input {
   width: 100%;
   padding: 12px;
   border: 1px solid var(--borde);
@@ -46,39 +46,39 @@
   font: inherit;
 }
 
-.registro-card .form input:focus {
+.auth-card .form input:focus {
   outline: 2px solid var(--siena-tostado);
   outline-offset: 2px;
 }
 
-.registro-card .form .btn {
+.auth-card .form .btn {
   margin-top: 12px;
   align-self: stretch;
   justify-content: center;
 }
 
-/* ---------- Enlace a login ---------- */
+/* ---------- Enlace a la otra página de autenticación ---------- */
 
-.registro-login {
+.auth-link {
   margin-top: 24px;
   text-align: center;
   color: var(--text-secundario);
 }
 
-.registro-login a {
+.auth-link a {
   color: var(--siena-tostado);
   font-weight: 700;
   text-decoration: none;
 }
 
-.registro-login a:hover {
+.auth-link a:hover {
   text-decoration: underline;
 }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 600px) {
-  .registro-page {
+  .auth-page {
     padding: 32px 16px;
   }
 }

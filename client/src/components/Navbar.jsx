@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.js";
 import logo from "../assets/logo.svg";
 import "../css/Navbar.css";
 
 const Navbar = ({ cantidadCarrito }) => {
+  const { usuario, estaLogueado, logout } = useAuth();
+
   return (
     <header className="navbar">
       <nav className="navbar-contenido" aria-label="Navegación principal">
@@ -23,10 +26,21 @@ const Navbar = ({ cantidadCarrito }) => {
           </li>
         </ul>
         <div className="navbar-auth">
-          <Link to="/login">Iniciar sesión</Link>
-          <Link to="/registro" className="navbar-registro">
-            Crear cuenta
-          </Link>
+          {estaLogueado ? (
+            <>
+              <span className="navbar-usuario">{usuario.nombre}</span>
+              <button type="button" className="navbar-logout" onClick={logout}>
+                Cerrar sesión
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">Ingresar</Link>
+              <Link to="/registro" className="navbar-registro">
+                Crear cuenta
+              </Link>
+            </>
+          )}
         </div>
         <div className="navbar-carrito" aria-live="polite">
           <svg

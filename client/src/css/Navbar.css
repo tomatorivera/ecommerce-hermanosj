@@ -120,6 +120,33 @@
   color: #a0522d;
 }
 
+/* Usuario logueado y botón Cerrar sesión */
+
+.navbar-usuario {
+  color: #3d2b1f;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.navbar-logout {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #3d2b1f;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar-logout:hover,
+.navbar-logout:focus-visible {
+  color: #a0522d;
+}
+
 /* Botón Crear cuenta */
 
 .navbar-auth .navbar-registro {

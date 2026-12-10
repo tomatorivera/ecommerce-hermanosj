@@ -8,7 +8,13 @@ Ecommerce de la Mueblería Hermanos Jota. Monorepo con stack MERN (MongoDB, Expr
 - `api/`: backend con Express 5 (CommonJS). Rutas en `api/src/routes/`, entrada en `api/server.js`.
 - Raíz: tooling compartido (ESLint, Prettier, lint-staged, commitlint, Husky). Cada paquete tiene su propio `package.json`.
 
-> MongoDB todavía no está integrado en `api/`. Al agregarlo, documentar acá la conexión y las variables de entorno.
+## Base de datos y variables de entorno
+
+La API se conecta a MongoDB Atlas con Mongoose (`api/db.js`, se invoca al arrancar `server.js`) y los modelos están en `api/src/models/`. Variables de `api/.env` (ver `api/.env.example`):
+
+- `PORT`: puerto de la API (por defecto 3000).
+- `MONGODB_URI`: URI de conexión a MongoDB Atlas.
+- `JWT_SECRET`: clave para firmar y verificar los JWT de sesión (vencen en 1 día). Es obligatoria: la API no arranca sin ella.
 
 ## Documentación (`docs/`)
 
