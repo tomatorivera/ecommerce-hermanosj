@@ -1,19 +1,17 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { BACKEND_BASE_URL } from "../constants.js";
-import { CartContext } from "../context/CartContext";
+import { useCart } from "../context/CartContext.js";
 import { mensajeDeError } from "../utils/errores.utils.js";
 import { formatearPrecio } from "../utils/precio.utils.js";
 import "../css/carrito.css";
 
 function CartPage() {
-  const { cartItems, updateQuantity, removeItemFromCart, clearCart } = useContext(CartContext);
+  const { items, total, cambiarCantidad, quitar, vaciar } = useCart();
   const navigate = useNavigate();
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState(null);
   const [pedidoCreado, setPedidoCreado] = useState(null);
-
-  const total = cartItems.reduce((suma, item) => suma + item.precio * item.quantity, 0);
 
   const finalizarCompra = async () => {
     // Sin token no hay sesión iniciada: se manda a /login.
@@ -35,9 +33,9 @@ function CartPage() {
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-          items: cartItems.map((item) => ({
+          items: items.map((item) => ({
             productoId: item._id,
-            cantidad: item.quantity,
+            cantidad: item.cantidad,
           })),
         }),
       });
@@ -54,7 +52,7 @@ function CartPage() {
         throw new Error(data?.error ?? "No se pudo finalizar la compra");
       }
 
-      clearCart();
+      vaciar();
       setPedidoCreado(data ?? {});
     } catch (err) {
       setError(mensajeDeError(err));
@@ -82,7 +80,7 @@ function CartPage() {
     );
   }
 
-  if (cartItems.length === 0) {
+  if (items.length === 0) {
     return (
       <div className="app-contenido">
         <main>
@@ -110,7 +108,7 @@ function CartPage() {
         )}
 
         <ul className="carrito-lista">
-          {cartItems.map((item) => (
+          {items.map((item) => (
             <li key={item._id} className="carrito-item">
               <img
                 className="carrito-item-imagen"
@@ -131,19 +129,19 @@ function CartPage() {
                   <div className="carrito-cantidad">
                     <button
                       type="button"
-                      onClick={() => updateQuantity(item._id, item.quantity - 1)}
+                      onClick={() => cambiarCantidad(item._id, item.cantidad - 1)}
                       aria-label={
-                        item.quantity === 1
+                        item.cantidad === 1
                           ? `Quitar ${item.nombre} del carrito`
                           : `Quitar una unidad de ${item.nombre}`
                       }
                     >
                       −
                     </button>
-                    <span aria-live="polite">{item.quantity}</span>
+                    <span aria-live="polite">{item.cantidad}</span>
                     <button
                       type="button"
-                      onClick={() => updateQuantity(item._id, item.quantity + 1)}
+                      onClick={() => cambiarCantidad(item._id, item.cantidad + 1)}
                       aria-label={`Agregar una unidad de ${item.nombre}`}
                     >
                       +
@@ -151,13 +149,13 @@ function CartPage() {
                   </div>
 
                   <span className="carrito-item-subtotal">
-                    Subtotal: {formatearPrecio(item.precio * item.quantity)}
+                    Subtotal: {formatearPrecio(item.precio * item.cantidad)}
                   </span>
 
                   <button
                     type="button"
                     className="carrito-quitar"
-                    onClick={() => removeItemFromCart(item._id)}
+                    onClick={() => quitar(item._id)}
                     aria-label={`Quitar ${item.nombre} del carrito`}
                   >
                     Quitar

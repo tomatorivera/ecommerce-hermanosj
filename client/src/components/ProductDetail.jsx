@@ -1,10 +1,9 @@
-import { useContext } from "react";
 import { Link } from "react-router-dom";
-import { CartContext } from "../context/CartContext";
+import { useCart } from "../context/CartContext.js";
 import { formatearPrecio } from "../utils/precio.utils.js";
 
 function ProductDetail({ producto }) {
-  const { addItemToCart } = useContext(CartContext);
+  const { agregar } = useCart();
 
   return (
     <>
@@ -26,11 +25,7 @@ function ProductDetail({ producto }) {
               </li>
             ))} */}
           </ul>
-          <button
-            className="btn-agregar-carrito"
-            type="button"
-            onClick={() => addItemToCart(producto)}
-          >
+          <button className="btn-agregar-carrito" type="button" onClick={() => agregar(producto)}>
             Agregar al carrito
           </button>
           <Link className="btn-editar-producto" to={`/admin/editar-producto/${producto._id}`}>

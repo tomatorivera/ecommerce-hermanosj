@@ -1,10 +1,9 @@
-import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { CartContext } from "../context/CartContext";
+import { useCart } from "../context/CartContext.js";
 import { formatearPrecio } from "../utils/precio.utils.js";
 
 const ProductCard = ({ producto }) => {
-  const { addItemToCart } = useContext(CartContext);
+  const { agregar } = useCart();
   const navigate = useNavigate();
 
   return (
@@ -22,7 +21,7 @@ const ProductCard = ({ producto }) => {
         </section>
       </section>
 
-      <button className="btn-agregar-carrito" type="button" onClick={() => addItemToCart(producto)}>
+      <button className="btn-agregar-carrito" type="button" onClick={() => agregar(producto)}>
         Agregar al carrito
       </button>
     </article>

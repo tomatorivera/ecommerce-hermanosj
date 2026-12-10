@@ -1,47 +1,66 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { CartContext } from "./CartContext.js";
 
+const CLAVE_STORAGE = "carrito";
+
+// El carrito se guarda en localStorage para no perderlo al recargar la página.
+const leerCarritoGuardado = () => {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE_STORAGE));
+    return Array.isArray(guardado) ? guardado : [];
+  } catch {
+    return [];
+  }
+};
+
 export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState([]);
+  // Cada item: { _id, nombre, precio, imagenUrl, cantidad }
+  const [items, setItems] = useState(leerCarritoGuardado);
 
-  const addItemToCart = (productToAdd) => {
-    setCartItems((prevItems) => {
-      // Verificamos si el producto ya está en el carrito
-      const existingItem = prevItems.find((item) => item._id === productToAdd._id);
+  useEffect(() => {
+    localStorage.setItem(CLAVE_STORAGE, JSON.stringify(items));
+  }, [items]);
 
-      if (existingItem) {
-        // Si ya existe, aumentamos su cantidad
-        return prevItems.map((item) =>
-          item._id === productToAdd._id ? { ...item, quantity: item.quantity + 1 } : item,
+  // Total de unidades (no de líneas) y monto total del carrito
+  const cantidadTotal = items.reduce((suma, item) => suma + item.cantidad, 0);
+  const total = items.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
+
+  const agregar = (producto) => {
+    setItems((actuales) => {
+      const yaEsta = actuales.some((item) => item._id === producto._id);
+
+      if (yaEsta)
+        return actuales.map((item) =>
+          item._id === producto._id ? { ...item, cantidad: item.cantidad + 1 } : item,
         );
-      }
-      // Si es nuevo, lo añadimos al array con cantidad 1
-      return [...prevItems, { ...productToAdd, quantity: 1 }];
+
+      const { _id, nombre, precio, imagenUrl } = producto;
+      return [...actuales, { _id, nombre, precio, imagenUrl, cantidad: 1 }];
     });
   };
 
-  const removeItemFromCart = (productoId) => {
-    setCartItems((prevItems) => prevItems.filter((item) => item._id !== productoId));
+  const quitar = (productoId) => {
+    setItems((actuales) => actuales.filter((item) => item._id !== productoId));
   };
 
-  const updateQuantity = (productoId, cantidad) => {
-    // Con cantidad 0 o menos, el producto sale del carrito
+  // Con cantidad 0 o menos, el producto sale del carrito
+  const cambiarCantidad = (productoId, cantidad) => {
     if (cantidad < 1) {
-      removeItemFromCart(productoId);
+      quitar(productoId);
       return;
     }
 
-    setCartItems((prevItems) =>
-      prevItems.map((item) => (item._id === productoId ? { ...item, quantity: cantidad } : item)),
+    setItems((actuales) =>
+      actuales.map((item) => (item._id === productoId ? { ...item, cantidad } : item)),
     );
   };
 
-  const clearCart = () => setCartItems([]);
+  const vaciar = () => setItems([]);
 
   return (
     <CartContext.Provider
-      value={{ cartItems, addItemToCart, removeItemFromCart, updateQuantity, clearCart }}
+      value={{ items, cantidadTotal, total, agregar, quitar, cambiarCantidad, vaciar }}
     >
       {children}
     </CartContext.Provider>
