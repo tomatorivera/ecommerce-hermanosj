@@ -1,0 +1,95 @@
+/* ---------- Perfil y mis pedidos ---------- */
+
+.perfil-card {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.perfil-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+.perfil-datos dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secundario);
+}
+
+.perfil-datos dd {
+  margin: 4px 0 0;
+  font-size: 1.125rem;
+  color: var(--text-principal);
+  overflow-wrap: anywhere;
+}
+
+.perfil-card .btn {
+  align-self: flex-start;
+}
+
+/* ---------- Pedidos ---------- */
+
+.pedidos-vacio {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pedidos-vacio h2,
+.pedidos-vacio p {
+  margin: 0;
+}
+
+.pedidos-vacio p {
+  color: var(--text-secundario);
+}
+
+.pedidos-lista,
+.pedido-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pedidos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pedido-encabezado h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.pedido-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pedido-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.pedido-item-cantidad {
+  color: var(--text-secundario);
+  white-space: nowrap;
+}
+
+.pedido-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 0;
+  font-size: 1.125rem;
+}

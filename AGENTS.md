@@ -8,13 +8,19 @@ Ecommerce de la Mueblería Hermanos Jota. Monorepo con stack MERN (MongoDB, Expr
 - `api/`: backend con Express 5 (CommonJS). Rutas en `api/src/routes/`, entrada en `api/server.js`.
 - Raíz: tooling compartido (ESLint, Prettier, lint-staged, commitlint, Husky). Cada paquete tiene su propio `package.json`.
 
-> MongoDB todavía no está integrado en `api/`. Al agregarlo, documentar acá la conexión y las variables de entorno.
+## Base de datos y variables de entorno
+
+La API se conecta a MongoDB Atlas con Mongoose (`api/db.js`, se invoca al arrancar `server.js`) y los modelos están en `api/src/models/`. Variables de `api/.env` (ver `api/.env.example`):
+
+- `PORT`: puerto de la API (por defecto 3000).
+- `MONGODB_URI`: URI de conexión a MongoDB Atlas.
+- `JWT_SECRET`: clave para firmar y verificar los JWT de sesión (vencen en 1 día). Es obligatoria: la API no arranca sin ella.
 
 ## Documentación (`docs/`)
 
 Leer el archivo que corresponda antes de trabajar en el tema; no hace falta leerlos todos.
 
-- `docs/consigna.md`: enunciado del trabajo (objetivos, requisitos técnicos de backend y frontend, entregables). Consultarlo para saber qué hay que construir o si algo cumple lo pedido.
+- `docs/consigna-parte-1.md`, `docs/consigna-parte-2.md` y `docs/consigna-parte-3.md`: enunciados del trabajo por entrega (Sprints 3 y 4; Sprints 5 y 6; Sprints 7 y 8). Cada uno tiene objetivos, requisitos técnicos de backend y frontend, y entregables. Consultarlos para saber qué hay que construir o si algo cumple lo pedido; la parte 3 es la entrega final (autenticación, carrito global y despliegue).
 - `docs/estructura-carpetas.md`: estructura del monorepo y convenciones de dónde va cada archivo y cómo se nombra. Consultarlo antes de crear archivos, componentes o rutas nuevas.
 - `docs/manual-marca.md`: manual de marca (voz, paleta, tipografía, logo). Consultarlo al escribir textos de la interfaz o tocar estilos y diseño visual.
 
