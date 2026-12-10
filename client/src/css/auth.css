@@ -1,0 +1,84 @@
+/* ---------- Páginas de autenticación (login y registro) ---------- */
+
+.auth-page {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 24px;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+}
+
+.auth-card h1 {
+  margin-bottom: 8px;
+  color: var(--text-principal);
+}
+
+.auth-card > p {
+  color: var(--text-secundario);
+  margin-bottom: 24px;
+}
+
+/* ---------- Formulario ---------- */
+
+.auth-card .form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card .form label {
+  font-weight: 600;
+  color: var(--text-principal);
+}
+
+.auth-card .form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.auth-card .form input:focus {
+  outline: 2px solid var(--siena-tostado);
+  outline-offset: 2px;
+}
+
+.auth-card .form .btn {
+  margin-top: 12px;
+  align-self: stretch;
+  justify-content: center;
+}
+
+/* ---------- Enlace a la otra página de autenticación ---------- */
+
+.auth-link {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--text-secundario);
+}
+
+.auth-link a {
+  color: var(--siena-tostado);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+  .auth-page {
+    padding: 32px 16px;
+  }
+}

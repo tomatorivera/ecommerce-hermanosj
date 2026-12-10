@@ -1,0 +1,95 @@
+@port = {{$dotenv PORT}}
+@base_url = localhost:{{port}}/api
+
+### 201 - Registrar un usuario
+
+POST http://{{base_url}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Usuario de prueba",
+  "email": "prueba@ejemplo.com",
+  "password": "123456"
+}
+
+### 409 - Email ya registrado
+
+POST http://{{base_url}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Usuario duplicado",
+  "email": "prueba@ejemplo.com",
+  "password": "123456"
+}
+
+### 400 - Faltan datos
+
+POST http://{{base_url}}/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "email": "",
+  "password": ""
+}
+
+
+### Credenciales del usuario de prueba creado por `npm run seed`:
+### email: prueba@hermanosjota.com / contraseña: prueba123
+
+### 200 - Login (devuelve { token, usuario }). Copiá el token en la variable de abajo
+# @name login
+POST http://{{base_url}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "prueba@hermanosjota.com",
+  "password": "prueba123"
+}
+
+### 401 - Contraseña incorrecta
+
+POST http://{{base_url}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "prueba@hermanosjota.com",
+  "password": "incorrecta"
+}
+
+### 401 - Email inexistente (mismo mensaje que la contraseña incorrecta)
+
+POST http://{{base_url}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "no-existe@ejemplo.com",
+  "password": "123456"
+}
+
+### 400 - Faltan datos
+
+POST http://{{base_url}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "",
+  "password": ""
+}
+
+### 200 - Endpoint protegido con el token del login anterior
+
+@token = {{login.response.body.token}}
+
+GET http://{{base_url}}/auth/yo
+Authorization: Bearer {{token}}
+
+### 401 - Endpoint protegido sin token
+
+GET http://{{base_url}}/auth/yo
+
+### 401 - Endpoint protegido con token inválido
+
+GET http://{{base_url}}/auth/yo
+Authorization: Bearer token-invalido
