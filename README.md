@@ -13,6 +13,8 @@ Es la entrega final del trayecto FullStack del ITBA (Sprints 7 y 8): catálogo c
 | Frontend | Vercel     | [front-ecommerce-hermanosj.vercel.app](https://front-ecommerce-hermanosj.vercel.app)   |
 | Backend  | Render     | [back-ecommerce-hermanosj.onrender.com](https://back-ecommerce-hermanosj.onrender.com) |
 
+Para probar el sitio desplegado hay una cuenta de prueba: `prueba@hermanosjota.com` / `prueba123` (la pantalla de login tiene un botón que la completa).
+
 Los dos se despliegan solos con cada push a `main`. La base de datos está en MongoDB Atlas.
 
 Variables de entorno en producción (nunca van en el código):
